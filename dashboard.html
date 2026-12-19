@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartSure 3.0 — Dark-Store Control Tower</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="dot"></div>
+        <h1>CartSure <span>3.0</span></h1>
+      </div>
+      <div class="badge">AI Control Tower • Connected to Zapier</div>
+    </header>
+
+    <div class="card">
+      <h2>Trigger Dark-Store Scenario</h2>
+      <p>Kisi bhi operational scenario par click karein — yeh seedhe aapke Zapier Webhook par request bhejega aur Gemini AI 3-agent alert generate karega.</p>
+
+      <div class="scenario-grid">
+        <button class="btn-scenario" onclick="sendScenario('rain_shock')">
+          <span class="btn-title">Rain Shock</span>
+          <span class="btn-desc">Delivery delay spike & sudden umbrella/snack surge</span>
+        </button>
+
+        <button class="btn-scenario danger" onclick="sendScenario('phantom_spike')">
+          <span class="btn-title">Phantom Spike</span>
+          <span class="btn-desc">System stock &gt; 0 but shelf empty / high cancellations</span>
+        </button>
+
+        <button class="btn-scenario" onclick="sendScenario('hub_delay')">
+          <span class="btn-title">Hub Van Delay</span>
+          <span class="btn-desc">Replenishment van late, stockout runway shrinking</span>
+        </button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="customScenario" placeholder="Ya custom scenario likhein (e.g. milk_stockout_sector4)" />
+        <button class="btn-primary" onclick="sendCustomScenario()">Send Custom</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Live Webhook Log</h2>
+      <div id="statusBox" class="status-box">Ready. Kisi scenario button par click karke test karein...</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
